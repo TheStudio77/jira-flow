@@ -55,7 +55,7 @@ await check('K2: lang — a BCP 47 code, en by default; labels of a language wit
 })
 
 // The public interface: the service (engine, host, server, contract) and what a host shows. The Jira work is inside.
-const EXPORTS = ['boardUrl', 'checkLang', 'CONTRACT', 'createFlow', 'describeTemplate', 'enums', 'FlowError', 'ISSUE_KEY_RE', 'issueUrl', 'KEY_RE', 'labels', 'loadTemplate', 'localHost', 'PORT', 'ROUTES', 'schema', 'serve', 'SITE_RE', 'TEMPLATE_IDS', 'textOf', 'validate', 'validateRef', 'VERSION', 'WEB']
+const EXPORTS = ['boardUrl', 'checkLang', 'CONTRACT', 'createFlow', 'describeTemplate', 'enums', 'FlowError', 'ISSUE_KEY_RE', 'issueUrl', 'KEY_RE', 'labels', 'loadTemplate', 'localHost', 'OPS', 'prepare', 'run', 'schemas', 'PORT', 'ROUTES', 'schema', 'serve', 'SITE_RE', 'TEMPLATE_IDS', 'textOf', 'validate', 'validateRef', 'VERSION', 'WEB']
 
 await check('api: exports are exactly the public interface; one version; every .mjs starts with a comment', () => {
   const pkg = JSON.parse(text(path.join(ROOT, 'package.json')))
