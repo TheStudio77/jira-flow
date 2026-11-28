@@ -37,4 +37,11 @@ await check('client: a caller in its own process gives a Jira client — the cal
   assert.deepEqual([result.error, result.value.map((p) => p.key), seen.length > 0], [null, ['ABC'], true])
 })
 
+await check('login: a login Jira knows comes back as the write account — site and email, not the token', async () => {
+  const fetch = async (url, init) => ({ ok: true, status: 200, text: async () => JSON.stringify(String(url).includes('/myself') ? { displayName: 'Me' } : {}), headers: new Map(), init })
+  const { result } = await run({ op: 'login', args: { site: 'https://Two.atlassian.net/', email: 'a@b.c', token: TOKEN } }, { fetch })
+  assert.deepEqual(result.writes.filter((w) => w.kind === 'account'), [{ kind: 'account', site: 'two.atlassian.net', email: 'a@b.c' }])
+  assert.ok(!JSON.stringify(result).includes(TOKEN))
+})
+
 done('module')

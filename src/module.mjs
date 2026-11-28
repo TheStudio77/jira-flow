@@ -72,12 +72,20 @@ export async function prepare(input) {
 
 // The host of the engine over the input: reads from it, every save — into it and into writes.
 function hostOf(input, writes) {
-  const login = input.login || null
+  let login = input.login || null
   const roles = { ...(input.roles || {}) }
   const host = {
     name: 'module',
-    // the login is the caller's: a checked login is saved by the caller, a forgotten one is forgotten there
-    account: { get: () => login, save: () => {}, forget: () => {} },
+    // the login is the caller's: a login the engine checked against Jira becomes the login of the rest of the call and
+    // goes back as the write account { site, email } — never the token, the caller has it
+    account: {
+      get: () => login,
+      save: ({ site, email, token }) => {
+        login = { site, email, token }
+        writes.push({ kind: 'account', site, email })
+      },
+      forget: () => {},
+    },
     roles: {
       get: (site, key) => roles[key] || null,
       save: (site, key, r) => {
@@ -131,10 +139,10 @@ function template(name, lang) {
 }
 
 // One call: { value, writes, events, error }. ctl.cancel — the engine closes, the call ends with the Jira request that
-// was going; timeoutMs — the same, at the deadline. client — a Jira client instead of the login's, for a caller that runs
-// the module in its own process (its tests: a fake Jira); a function, so it never comes over a server (a server passes
-// only the JSON options of its list).
-export async function run(input, { ctl, timeoutMs, client = null } = {}) {
+// was going; timeoutMs — the same, at the deadline. client — a Jira client instead of the login's, fetch — the fetch of the login
+// check and of the site's cloudId: for a caller that runs the module in its own process (its tests: a fake Jira);
+// functions, so they never come over a server (a server passes only the JSON options of its list).
+export async function run(input, { ctl, timeoutMs, client = null, fetch = null } = {}) {
   await prepare(input)
   const a = input.args || {}
   const lang = checkLang(input.lang || 'en')
@@ -142,7 +150,7 @@ export async function run(input, { ctl, timeoutMs, client = null } = {}) {
   const writes = []
   const events = []
   const { host, links } = hostOf(input, writes)
-  const flow = createFlow({ host, emit: (event, data) => event === 'jira' && events.push(data), lang, prefix: input.prefix || 'flow', template: a.template || 'design-dev', autostart: false, settleMs: 0, ...(typeof client === 'function' ? { client } : {}) })
+  const flow = createFlow({ host, emit: (event, data) => event === 'jira' && events.push(data), lang, prefix: input.prefix || 'flow', template: a.template || 'design-dev', autostart: false, settleMs: 0, ...(typeof client === 'function' ? { client } : {}), ...(typeof fetch === 'function' ? { fetch } : {}) })
   let timer = null
   const stop = new Promise((_, no) => {
     if (ctl) ctl.cancel = () => (flow.close(), no(new FlowError('CANCELED', 'canceled', { reason: 'CANCELED' })))

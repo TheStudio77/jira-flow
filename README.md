@@ -104,15 +104,17 @@ one method, nothing kept between calls. The input: `op` (every engine method of 
 plus `push` and `template`), `args` — the method's arguments, `lang`, `prefix`, `login` — `{ site, email, token }`
 or null, `roles` — the saved roles of the site by project key, `space` — `{ id, link, sync, links, items, groups }` of the
 host's project (space ops only). The result: `{ value, writes, events, error }` — `value` as the method's result,
-`writes` — every save of the engine to its host in order (`roles`, `link`, `sync`, `links`) for the caller to keep,
+`writes` — every save of the engine to its host in order (`account` — the checked login, site and email, never the token;
+`roles`, `link`, `sync`, `links`) for the caller to keep,
 `events` — the sync's events, `error` — a Jira error `{ code, message, text, retryable }` (a bad input throws code
 `INPUT`, reason `INPUT_ERROR`).
 
 - `login` checks the login against Jira; the caller saves it after a result with no error. `logout` — the caller forgets it.
 - `push { ids }` — the items that changed go to Jira now; the caller waits for their changes to settle, retries a
   `retryable` error, and makes **one call per space at a time**: two pushes over the same links would create an issue twice.
-- `run(input, { client })` — a Jira client instead of the login's (`createFlow({ client })`), only for a caller that runs the
-  module in its own process (its tests); a server passes only the JSON options of its list, a function never gets there.
+- `run(input, { client, fetch })` — a Jira client instead of the login's and the fetch of the login check (`createFlow({ client,
+  fetch })`), only for a caller that runs the module in its own process (its tests); a server passes only the JSON
+  options of its list, a function never gets there.
 - `template { template? }` — the template, its texts in `lang`, the labels and the enum values; no login.
 - The token goes only into the Authorization header of the Jira calls: not into a result, an error, a file or the
   environment; `module.json` → `sync.secret` names `login.token` for the hosts of the module.
