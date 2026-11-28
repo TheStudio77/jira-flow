@@ -44,4 +44,12 @@ await check('login: a login Jira knows comes back as the write account — site 
   assert.ok(!JSON.stringify(result).includes(TOKEN))
 })
 
+await check('add { ids }: a batch of items goes to Jira in one call, each as add { id } would', async () => {
+  const space = { id: 'p', link: { project: 'AB' }, sync: { on: true, since: '2026-01-01T00:00:00Z' }, items: [{ id: 'a', summary: 'A', status: 'To Do' }, { id: 'b', summary: 'B', status: 'To Do' }] }
+  const client = () => ({ get: async () => Promise.reject(Object.assign(new Error('down'), { code: 'NETWORK' })), post: async () => Promise.reject(new Error('down')) })
+  const { result } = await run({ op: 'add', args: { ids: ['a', 'b'] }, login: { site: 'a.atlassian.net', email: 'a@b.c', token: TOKEN }, space }, { client })
+  const pending = result.writes.filter((w) => w.kind === 'links' && w.patch.pending).map((w) => w.id)
+  assert.deepEqual([result.error, pending, typeof result.value.on], [null, ['a', 'b'], 'boolean'])
+})
+
 done('module')

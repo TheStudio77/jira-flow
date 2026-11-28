@@ -40,7 +40,14 @@ const SPACE = {
   setEpic: (f, a) => f.setEpic({ epic: a.epic, group: a.group ?? null, id: a.id ?? null, inherit: Boolean(a.inherit) }),
   sync: (f) => f.sync(),
   setSync: (f, a) => f.setSync({ on: Boolean(a.on), ids: a.ids || [] }),
-  add: (f, a) => f.add({ id: a.id }),
+  // id — one item; ids — a batch (a host that switches the sync on for hundreds of items sends them in parts: the input of
+  // a call is limited)
+  add: (f, a) => {
+    if (!Array.isArray(a.ids)) return f.add({ id: a.id })
+    let v = f.sync()
+    for (const id of a.ids) v = f.add({ id })
+    return v
+  },
   feed: (f) => f.feed(),
   // The items that changed go to Jira now (the host waits for their changes to settle itself); the value — their links.
   push: async (f, a, h) => {

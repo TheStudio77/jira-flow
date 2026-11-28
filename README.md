@@ -110,6 +110,8 @@ host's project (space ops only). The result: `{ value, writes, events, error }` 
 `INPUT`, reason `INPUT_ERROR`).
 
 - `login` checks the login against Jira; the caller saves it after a result with no error. `logout` — the caller forgets it.
+- `add { ids }` — as `add { id }` for a batch: a host that switches the sync on for hundreds of items sends `setSync` with
+  the first part and the rest in `add` batches (the input of a call is limited — the broker of a server takes up to 1 MB).
 - `push { ids }` — the items that changed go to Jira now; the caller waits for their changes to settle, retries a
   `retryable` error, and makes **one call per space at a time**: two pushes over the same links would create an issue twice.
 - `run(input, { client, fetch })` — a Jira client instead of the login's and the fetch of the login check (`createFlow({ client,
