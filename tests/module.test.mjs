@@ -30,4 +30,11 @@ await check('a Jira error is the result error, the token is nowhere in it; a spa
   assert.deepEqual([s.result.value, s.result.writes, s.result.error], [{ links: { a: null } }, [], null])
 })
 
+await check('client: a caller in its own process gives a Jira client — the call goes to it, not to the network', async () => {
+  const seen = []
+  const client = () => ({ get: async (p) => (seen.push(p), { values: [{ key: 'ABC', name: 'Abc', projectTypeKey: 'software', style: 'next-gen' }] }) })
+  const { result } = await run({ op: 'projects', login: { site: 'a.atlassian.net', email: 'a@b.c', token: TOKEN } }, { client })
+  assert.deepEqual([result.error, result.value.map((p) => p.key), seen.length > 0], [null, ['ABC'], true])
+})
+
 done('module')

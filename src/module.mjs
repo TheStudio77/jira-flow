@@ -131,8 +131,10 @@ function template(name, lang) {
 }
 
 // One call: { value, writes, events, error }. ctl.cancel — the engine closes, the call ends with the Jira request that
-// was going; timeoutMs — the same, at the deadline.
-export async function run(input, { ctl, timeoutMs } = {}) {
+// was going; timeoutMs — the same, at the deadline. client — a Jira client instead of the login's, for a caller that runs
+// the module in its own process (its tests: a fake Jira); a function, so it never comes over a server (a server passes
+// only the JSON options of its list).
+export async function run(input, { ctl, timeoutMs, client = null } = {}) {
   await prepare(input)
   const a = input.args || {}
   const lang = checkLang(input.lang || 'en')
@@ -140,7 +142,7 @@ export async function run(input, { ctl, timeoutMs } = {}) {
   const writes = []
   const events = []
   const { host, links } = hostOf(input, writes)
-  const flow = createFlow({ host, emit: (event, data) => event === 'jira' && events.push(data), lang, prefix: input.prefix || 'flow', template: a.template || 'design-dev', autostart: false, settleMs: 0 })
+  const flow = createFlow({ host, emit: (event, data) => event === 'jira' && events.push(data), lang, prefix: input.prefix || 'flow', template: a.template || 'design-dev', autostart: false, settleMs: 0, ...(typeof client === 'function' ? { client } : {}) })
   let timer = null
   const stop = new Promise((_, no) => {
     if (ctl) ctl.cancel = () => (flow.close(), no(new FlowError('CANCELED', 'canceled', { reason: 'CANCELED' })))

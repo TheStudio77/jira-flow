@@ -111,6 +111,8 @@ host's project (space ops only). The result: `{ value, writes, events, error }` 
 - `login` checks the login against Jira; the caller saves it after a result with no error. `logout` — the caller forgets it.
 - `push { ids }` — the items that changed go to Jira now; the caller waits for their changes to settle, retries a
   `retryable` error, and makes **one call per space at a time**: two pushes over the same links would create an issue twice.
+- `run(input, { client })` — a Jira client instead of the login's (`createFlow({ client })`), only for a caller that runs the
+  module in its own process (its tests); a server passes only the JSON options of its list, a function never gets there.
 - `template { template? }` — the template, its texts in `lang`, the labels and the enum values; no login.
 - The token goes only into the Authorization header of the Jira calls: not into a result, an error, a file or the
   environment; `module.json` → `sync.secret` names `login.token` for the hosts of the module.
