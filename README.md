@@ -28,6 +28,7 @@ server (`serve`), which also has a page for a person. Calls and events are a JSO
 | `index.mjs` | the library entry: the service, its contract and what a host shows — nothing else |
 | `main.mjs` | the command line: `serve` (the service and its page), `check`, `apply`, `people`, `projects`, `create`, `template`, `labels`, `help` |
 | `src/engine.mjs` | the engine (`createFlow`): login, projects, template work, roles, a space — its project, epics, sync and feed |
+| `module.json`, `src/module.mjs` | the module door for a module server: `run`, `prepare`, `schemas` — one call, one method of the engine, the host's data in the input, its writes out; no state |
 | `src/hosts.mjs` | `localHost`: the service's own data in one folder |
 | `src/server.mjs` | the server: the page, one route per call of the contract (`ROUTES`), the event stream |
 | `src/schema.mjs` | JSON Schema checks of bodies and results against `contract/` |
@@ -42,7 +43,7 @@ server (`serve`), which also has a page for a person. Calls and events are a JSO
 | `src/sync.mjs` | the sync queue: one item at a time, the latest state wins, retries |
 | `src/adf.mjs` | markdown → ADF for descriptions and comments |
 | `src/enums.mjs`, `src/lang.mjs`, `src/errors.mjs` | enums with labels, locales lookup, the error type |
-| `contract/` | JSON schemas: `calls` (routes, bodies, results), `events` |
+| `contract/` | JSON schemas: `calls` (routes, bodies, results), `events`; `module.input`, `module.output` — the module door |
 | `locales/` | labels and texts: `en.json` (every value), `ru.json`; `page.*` — texts of the page |
 | `templates/` | bundled templates: `design-dev.json` |
 | `web/` | the page of the service |
@@ -95,6 +96,30 @@ Events — `GET api/events` (Server-Sent Events) and `emit(event, data)` of the 
 `jira` — `{ type: 'created', id, key, found }`, `{ type: 'moved', id, key, from, to, path }`, `{ type: 'commented', id,
 key, note }`, `{ type: 'parent', id, key, parent }`, `{ type: 'text', id, key }`, `{ type: 'error', id, code, message,
 retry }`.
+
+## The module door
+
+The same engine as a module of a module server (`module.json`, `run`/`prepare`/`schemas` of `index.mjs`): one call —
+one method, nothing kept between calls. The input: `op` (every engine method of the table above but `logout`, `labels`,
+plus `push` and `template`), `args` — the method's arguments, `lang`, `prefix`, `login` — `{ site, email, token }`
+or null, `roles` — the saved roles of the site by project key, `space` — `{ id, link, sync, links, items, groups }` of the
+host's project (space ops only). The result: `{ value, writes, events, error }` — `value` as the method's result,
+`writes` — every save of the engine to its host in order (`account` — the checked login, site and email, never the token;
+`roles`, `link`, `sync`, `links`) for the caller to keep,
+`events` — the sync's events, `error` — a Jira error `{ code, message, text, retryable }` (a bad input throws code
+`INPUT`, reason `INPUT_ERROR`).
+
+- `login` checks the login against Jira; the caller saves it after a result with no error. `logout` — the caller forgets it.
+- `add { ids }` — as `add { id }` for a batch: a host that switches the sync on for hundreds of items sends `setSync` with
+  the first part and the rest in `add` batches (the input of a call is limited — the broker of a server takes up to 1 MB).
+- `push { ids }` — the items that changed go to Jira now; the caller waits for their changes to settle, retries a
+  `retryable` error, and makes **one call per space at a time**: two pushes over the same links would create an issue twice.
+- `run(input, { client, fetch })` — a Jira client instead of the login's and the fetch of the login check (`createFlow({ client,
+  fetch })`), only for a caller that runs the module in its own process (its tests); a server passes only the JSON
+  options of its list, a function never gets there.
+- `template { template? }` — the template, its texts in `lang`, the labels and the enum values; no login.
+- The token goes only into the Authorization header of the Jira calls: not into a result, an error, a file or the
+  environment; `module.json` → `sync.secret` names `login.token` for the hosts of the module.
 
 ## The host
 

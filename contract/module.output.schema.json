@@ -1,0 +1,99 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "jira-flow/module.output",
+ "title": "What one call of the jira-flow module did",
+ "description": "value — the method's result (contract/calls.schema.json; push — { links: { <id>: link } }; template — { template, meta, labels, enums, templates }); writes — what the engine saved to its host, in order, for the caller to keep (account — the checked login, site and email only); events — what the sync did (contract/events.schema.json); error — a Jira error with its code, the English message, the text in lang and whether it passes by itself (writes and events up to it stay).",
+ "type": "object",
+ "required": [
+  "value",
+  "writes",
+  "events",
+  "error"
+ ],
+ "properties": {
+  "value": {},
+  "writes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "kind"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "account",
+       "roles",
+       "link",
+       "sync",
+       "links"
+      ]
+     },
+     "site": {
+      "type": "string"
+     },
+     "project": {
+      "type": "string"
+     },
+     "roles": {
+      "type": "object"
+     },
+     "link": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "sync": {
+      "type": "object"
+     },
+     "id": {
+      "type": "string"
+     },
+     "patch": {
+      "type": "object"
+     },
+     "email": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "events": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "error": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "required": [
+      "code",
+      "message",
+      "text",
+      "retryable"
+     ],
+     "properties": {
+      "code": {
+       "type": "string"
+      },
+      "message": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      },
+      "retryable": {
+       "type": "boolean"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

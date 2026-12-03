@@ -1,0 +1,33 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "jira-flow/module.input",
+ "title": "One call of the jira-flow module",
+ "description": "One method of the engine over the host's data given here; the module keeps nothing. op — the method; args — its arguments (contract/calls.schema.json); login — the Jira login of the person (the token goes only into the Authorization header of the Jira calls and never back); roles — the saved roles of the site by project key; space — the host's project (op of the space only).",
+ "type": "object",
+ "required": ["op"],
+ "properties": {
+  "op": { "enum": ["overview", "projects", "login", "check", "apply", "create", "roles", "saveRoles", "state", "setLink", "epic", "epics", "setEpic", "sync", "setSync", "add", "feed", "push", "rewrite", "moveIssue", "template"] },
+  "args": { "type": "object" },
+  "lang": { "type": "string" },
+  "prefix": { "type": "string", "maxLength": 40 },
+  "login": {
+   "oneOf": [
+    { "type": "null" },
+    { "type": "object", "required": ["site", "email", "token"], "properties": { "site": { "type": "string", "maxLength": 200 }, "email": { "type": "string", "maxLength": 320 }, "token": { "type": "string", "maxLength": 2048 }, "source": { "type": "string" } } }
+   ]
+  },
+  "roles": { "type": "object", "description": "<project key> → { <role>: { people, assign } }" },
+  "space": {
+   "type": "object",
+   "required": ["id"],
+   "properties": {
+    "id": { "type": "string" },
+    "link": { "type": ["object", "null"], "description": "{ project, epic?, epics? } of the current site" },
+    "sync": { "type": "object", "description": "{ on, since }" },
+    "links": { "type": "object", "description": "<item id> → link" },
+    "items": { "type": "array", "items": { "type": "object", "required": ["id", "summary", "status"] } },
+    "groups": { "type": "array", "items": { "type": "object", "required": ["id", "title"] } }
+   }
+  }
+ }
+}

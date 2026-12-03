@@ -5,6 +5,8 @@ import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 export { createFlow } from './src/engine.mjs'
+// The module door (module.json): one call — one method of the engine, the host's data in, its writes out.
+export { OPS, prepare, run, schemas } from './src/module.mjs'
 export { localHost } from './src/hosts.mjs'
 export { PORT, ROUTES, serve } from './src/server.mjs'
 export { schema, validate, validateRef } from './src/schema.mjs'
@@ -20,6 +22,6 @@ const pkg = JSON.parse(fs.readFileSync(fileURLToPath(new URL('./package.json', i
 export const VERSION = pkg.version
 // The contract of the service (contract/: calls, events and their shapes). A host compares it with the one it was
 // written for and stops with a clear error instead of breaking quietly.
-export const CONTRACT = 5
+export const CONTRACT = 6
 // The service's page: a host with its own shell serves these files itself or copies the page.
 export const WEB = new URL('./web/', import.meta.url)
