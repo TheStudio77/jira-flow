@@ -20,6 +20,10 @@ server (`serve`), which also has a page for a person. Calls and events are a JSO
   issues (the space's, each group's, an item's own) and a sync switch. With the sync on, every item has one issue:
   created (or found by its own label), moved along the template to the status the host gives, commented on new notes
   once, put under its epic, its text rewritten on request; network trouble is retried.
+- **The host's flow rules.** Over the `design-dev` template: which event of the host leads an item's issue to which
+  status, which statuses only a person sets, how a tests-report decision moves an issue; and, from an item's raw facts
+  (versions, code handoff, code work), the status its issue goes to, its summary, short description and notes, and the
+  comment on a tests-report decision — texts in `lang`. Facts in, values out: no Jira, no login.
 
 ## Where things are
 
@@ -40,6 +44,7 @@ server (`serve`), which also has a page for a person. Calls and events are a JSO
 | `src/board.mjs` | board columns through the GraphQL gateway: read, create, order |
 | `src/apply.mjs` | inspect, apply, a new project from the template |
 | `src/issues.mjs` | issues: own by label, create, read, path and move, comment, text, parent |
+| `src/flow.mjs` | the host's flow rules: the flow table, the tracker, the wizard rules; an item from its raw facts; the tests-report comment |
 | `src/sync.mjs` | the sync queue: one item at a time, the latest state wins, retries |
 | `src/adf.mjs` | markdown → ADF for descriptions and comments |
 | `src/enums.mjs`, `src/lang.mjs`, `src/errors.mjs` | enums with labels, locales lookup, the error type |
@@ -101,7 +106,7 @@ retry }`.
 
 The same engine as a module of a module server (`module.json`, `run`/`prepare`/`schemas` of `index.mjs`): one call —
 one method, nothing kept between calls. The input: `op` (every engine method of the table above but `logout`, `labels`,
-plus `push` and `template`), `args` — the method's arguments, `lang`, `prefix`, `login` — `{ site, email, token }`
+plus `push`, `template`, `items` and `testsComment`), `args` — the method's arguments, `lang`, `prefix`, `login` — `{ site, email, token }`
 or null, `roles` — the saved roles of the site by project key, `space` — `{ id, link, sync, links, items, groups }` of the
 host's project (space ops only). The result: `{ value, writes, events, error }` — `value` as the method's result,
 `writes` — every save of the engine to its host in order (`account` — the checked login, site and email, never the token;
@@ -117,7 +122,25 @@ host's project (space ops only). The result: `{ value, writes, events, error }` 
 - `run(input, { client, fetch })` — a Jira client instead of the login's and the fetch of the login check (`createFlow({ client,
   fetch })`), only for a caller that runs the module in its own process (its tests); a server passes only the JSON
   options of its list, a function never gets there.
-- `template { template? }` — the template, its texts in `lang`, the labels and the enum values; no login.
+- `template { template? }` — the template, its texts in `lang`, the labels and the enum values; no login. `flow` (for
+  `design-dev`, otherwise null) — the host's flow in `lang`: `events` — the flow table `[{ event, studio, to, act,
+  from? }]` (event of the host → status `to`; `from` — `code`, `tests` or `human` when not the host's own event),
+  `tracker` — `{ statuses, person, tests: { from, accept, rework } }` (the board's statuses, the ones only a person sets,
+  the statuses a tests decision may move an issue out of and through which it leads it), `phases` and `rules` — the
+  wizard's phase names and rules as `[name, text]`.
+- `items { items }` — no login, no space: the raw facts of one or many items (`{ file, section, name, versions: [{ id,
+  status, createdAt, fixing, notes }], main, handoff: { id, status, ver, ref, marked, createdAt } | null, work: { task,
+  key, at } | null }`, `work` — of the main version, counted only with a task) → one value per item, in input order:
+  `to` — the status its issue goes to, `studio` — what the host shows, `next` — what moves it on, `type`, `summary`,
+  `body` — the short description, `versions`, `notes` — remarks on ready versions but the main one, `code`, `ready`,
+  `main`, `handoff`, `work`, `firstAt`, `at`, `mark` — the handoff's mark of where the changes are (a tests decision holds
+  while it stays the same), `noteList` — `[{ id, text }]`, the notes for comments (an id — to write each once). Schemas:
+  `$defs.items` of `module.input` and `module.output`.
+- `testsComment { report, decision, mode, by }` — no login, no space: the comment (Markdown) on a decision about a tests
+  report (`decision` — `accept` or `rework`, `mode: 'auto'` — the host decided by itself, `by` — who decided; `report` —
+  `{ id, result: { recommendation, facts, summary, conditions, blockers, manual, gates }, input: { runs }, decision: {
+  remarks } }`), the one `moveIssue` writes.
+- The args of `items` and `testsComment` are checked by the input schema before anything runs (`INPUT`).
 - The token goes only into the Authorization header of the Jira calls: not into a result, an error, a file or the
   environment; `module.json` → `sync.secret` names `login.token` for the hosts of the module.
 

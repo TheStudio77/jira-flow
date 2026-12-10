@@ -1,8 +1,8 @@
 {
  "name": "jira-flow",
- "version": "0.5.0",
- "contract": 6,
- "what": "Jira Cloud for a host: workflow templates (check, apply, a new project, roles) and the host's items kept in step with issues — one call, one method of the engine, the host's data in and its writes out, no state",
+ "version": "0.6.0",
+ "contract": 7,
+ "what": "Jira Cloud for a host: workflow templates (check, apply, a new project, roles) and the host's items kept in step with issues — one call, one method of the engine, the host's data in and its writes out, no state; the host's flow rules over raw facts (items, testsComment, template flow)",
  "entry": "index.mjs",
  "model": false,
  "schemas": { "input": "contract/module.input.schema.json", "output": "contract/module.output.schema.json" },

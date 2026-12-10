@@ -1,0 +1,970 @@
+{
+ "items": [
+  {
+   "facts": {
+    "file": "a.png",
+    "section": "Home",
+    "name": "Hero",
+    "versions": [
+     {
+      "id": "v1",
+      "status": "failed",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "fixing": false,
+      "notes": 0
+     }
+    ],
+    "main": null,
+    "handoff": null,
+    "work": null
+   },
+   "want": {
+    "file": "a.png",
+    "section": "Home",
+    "name": "Hero",
+    "studio": "версии упали",
+    "to": "Design",
+    "next": "ещё версия → Design Review",
+    "type": "Task",
+    "summary": "Home · Редизайн «Hero»",
+    "versions": 1,
+    "notes": 0,
+    "code": false,
+    "ready": [],
+    "main": null,
+    "handoff": null,
+    "work": null,
+    "firstAt": "2026-01-01T00:00:00Z",
+    "at": "2026-01-01T00:00:00Z",
+    "mark": null,
+    "body": "## Коротко\nРедизайн элемента «Hero» (Home) — в студии: версии делает Claude, человек сравнивает их и выбирает основную.\n\n## Что за задача\n**Где:** Home › Hero — снимок `a.png`\n**Сейчас в студии:** версии упали\n\nЗадачу завела и ведёт по статусам студия: Design → Design Review → Design Approved → To Do → … Полное описание по шаблону jira-task появится, когда дизайн согласуют: его составит постановка в «Задачах проекта».",
+    "noteList": []
+   }
+  },
+  {
+   "facts": {
+    "file": "b.png",
+    "section": "",
+    "name": "Nav",
+    "versions": [
+     {
+      "id": "v1",
+      "status": "canceled",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "fixing": false,
+      "notes": 0
+     },
+     {
+      "id": "v2",
+      "status": "canceled",
+      "createdAt": "",
+      "fixing": false,
+      "notes": 0
+     }
+    ],
+    "main": null,
+    "handoff": null,
+    "work": null
+   },
+   "want": {
+    "file": "b.png",
+    "section": "",
+    "name": "Nav",
+    "studio": "отменено",
+    "to": "Backlog",
+    "next": "",
+    "type": "Task",
+    "summary": "Студия · Редизайн «Nav»",
+    "versions": 2,
+    "notes": 0,
+    "code": false,
+    "ready": [],
+    "main": null,
+    "handoff": null,
+    "work": null,
+    "firstAt": "2026-01-01T00:00:00Z",
+    "at": "2026-01-01T00:00:00Z",
+    "mark": null,
+    "body": "## Коротко\nРедизайн элемента «Nav» — в студии: версии делает Claude, человек сравнивает их и выбирает основную.\n\n## Что за задача\n**Где:** Nav — снимок `b.png`\n**Сейчас в студии:** отменено\n\nЗадачу завела и ведёт по статусам студия: Design → Design Review → Design Approved → To Do → … Полное описание по шаблону jira-task появится, когда дизайн согласуют: его составит постановка в «Задачах проекта».",
+    "noteList": []
+   }
+  },
+  {
+   "facts": {
+    "file": "c.png",
+    "section": "Cart",
+    "name": "Total",
+    "versions": [
+     {
+      "id": "v1",
+      "status": "queued",
+      "createdAt": "2026-01-02T00:00:00Z",
+      "fixing": false,
+      "notes": 0
+     },
+     {
+      "id": "v2",
+      "status": "ready",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "fixing": true,
+      "notes": 2
+     },
+     {
+      "id": "v3",
+      "status": "running",
+      "createdAt": "2026-01-03T00:00:00Z",
+      "fixing": false,
+      "notes": 0
+     }
+    ],
+    "main": null,
+    "handoff": null,
+    "work": null
+   },
+   "want": {
+    "file": "c.png",
+    "section": "Cart",
+    "name": "Total",
+    "studio": "идёт: v1, v2, v3",
+    "to": "Design",
+    "next": "версия готова → Design Review",
+    "type": "Task",
+    "summary": "Cart · Редизайн «Total»",
+    "versions": 3,
+    "notes": 2,
+    "code": false,
+    "ready": [
+     "v2"
+    ],
+    "main": null,
+    "handoff": null,
+    "work": null,
+    "firstAt": "2026-01-01T00:00:00Z",
+    "at": "2026-01-03T00:00:00Z",
+    "mark": null,
+    "body": "## Коротко\nРедизайн элемента «Total» (Cart) — в студии: версии делает Claude, человек сравнивает их и выбирает основную.\n\n## Что за задача\n**Где:** Cart › Total — снимок `c.png`\n**Сейчас в студии:** идёт: v1, v2, v3\n\nЗадачу завела и ведёт по статусам студия: Design → Design Review → Design Approved → To Do → … Полное описание по шаблону jira-task появится, когда дизайн согласуют: его составит постановка в «Задачах проекта».",
+    "noteList": [
+     {
+      "id": "ready:v2",
+      "text": "Готова версия v2 — всего версий 3. Сравнить и выбрать основную — в студии."
+     }
+    ]
+   }
+  },
+  {
+   "facts": {
+    "file": "d.png",
+    "section": "Cart",
+    "name": "List",
+    "versions": [
+     {
+      "id": "v1",
+      "status": "ready",
+      "createdAt": "2026-01-02T00:00:00Z",
+      "fixing": false,
+      "notes": 3
+     },
+     {
+      "id": "v2",
+      "status": "ready",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "fixing": false,
+      "notes": 1
+     },
+     {
+      "id": "v3",
+      "status": "failed",
+      "createdAt": "",
+      "fixing": false,
+      "notes": 0
+     }
+    ],
+    "main": null,
+    "handoff": null,
+    "work": null
+   },
+   "want": {
+    "file": "d.png",
+    "section": "Cart",
+    "name": "List",
+    "studio": "готовы: v1, v2, основная не выбрана",
+    "to": "Design Review",
+    "next": "выбрать основную версию → Design Approved и сразу To Do",
+    "type": "Task",
+    "summary": "Cart · Редизайн «List»",
+    "versions": 3,
+    "notes": 4,
+    "code": false,
+    "ready": [
+     "v1",
+     "v2"
+    ],
+    "main": null,
+    "handoff": null,
+    "work": null,
+    "firstAt": "2026-01-01T00:00:00Z",
+    "at": "2026-01-02T00:00:00Z",
+    "mark": null,
+    "body": "## Коротко\nРедизайн элемента «List» (Cart) — в студии: версии делает Claude, человек сравнивает их и выбирает основную.\n\n## Что за задача\n**Где:** Cart › List — снимок `d.png`\n**Сейчас в студии:** готовы: v1, v2, основная не выбрана\n\nЗадачу завела и ведёт по статусам студия: Design → Design Review → Design Approved → To Do → … Полное описание по шаблону jira-task появится, когда дизайн согласуют: его составит постановка в «Задачах проекта».",
+    "noteList": [
+     {
+      "id": "ready:v1",
+      "text": "Готова версия v1 — всего версий 3. Сравнить и выбрать основную — в студии."
+     },
+     {
+      "id": "ready:v2",
+      "text": "Готова версия v2 — всего версий 3. Сравнить и выбрать основную — в студии."
+     }
+    ]
+   }
+  },
+  {
+   "facts": {
+    "file": "e.png",
+    "section": "",
+    "name": "Footer",
+    "versions": [
+     {
+      "id": "v1",
+      "status": "ready",
+      "createdAt": "2026-01-02T00:00:00Z",
+      "fixing": false,
+      "notes": 3
+     },
+     {
+      "id": "v2",
+      "status": "ready",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "fixing": false,
+      "notes": 5
+     }
+    ],
+    "main": "v2",
+    "handoff": null,
+    "work": null
+   },
+   "want": {
+    "file": "e.png",
+    "section": "",
+    "name": "Footer",
+    "studio": "основная: v2 — дизайн согласован",
+    "to": "To Do",
+    "next": "«Перенести в код» → To Do (Approved)",
+    "type": "Task",
+    "summary": "Студия · Редизайн «Footer»",
+    "versions": 2,
+    "notes": 3,
+    "code": false,
+    "ready": [
+     "v1",
+     "v2"
+    ],
+    "main": "v2",
+    "handoff": null,
+    "work": null,
+    "firstAt": "2026-01-01T00:00:00Z",
+    "at": "2026-01-02T00:00:00Z",
+    "mark": null,
+    "body": "## Коротко\nРедизайн элемента «Footer» — в студии: версии делает Claude, человек сравнивает их и выбирает основную.\n\n## Что за задача\n**Где:** Footer — снимок `e.png`\n**Сейчас в студии:** основная: v2 — дизайн согласован\n\nЗадачу завела и ведёт по статусам студия: Design → Design Review → Design Approved → To Do → … Полное описание по шаблону jira-task появится, когда дизайн согласуют: его составит постановка в «Задачах проекта».",
+    "noteList": [
+     {
+      "id": "ready:v1",
+      "text": "Готова версия v1 — всего версий 2. Сравнить и выбрать основную — в студии."
+     },
+     {
+      "id": "ready:v2",
+      "text": "Готова версия v2 — всего версий 2. Сравнить и выбрать основную — в студии."
+     },
+     {
+      "id": "main:v2",
+      "text": "Выбрана основная версия **v2** — дизайн согласован."
+     }
+    ]
+   }
+  },
+  {
+   "facts": {
+    "file": "f.png",
+    "section": "Home",
+    "name": "Card",
+    "versions": [
+     {
+      "id": "v1",
+      "status": "ready",
+      "createdAt": "2026-01-02T00:00:00Z",
+      "fixing": false,
+      "notes": 0
+     }
+    ],
+    "main": "v1",
+    "handoff": null,
+    "work": {
+     "task": "T1",
+     "key": "KEY-7",
+     "at": "2026-02-01T00:00:00Z"
+    }
+   },
+   "want": {
+    "file": "f.png",
+    "section": "Home",
+    "name": "Card",
+    "studio": "в code-works: v1 · KEY-7",
+    "to": "To Do (Approved)",
+    "next": "code-works берёт задачу в работу → In Progress",
+    "type": "Task",
+    "summary": "Home · Редизайн «Card»",
+    "versions": 1,
+    "notes": 0,
+    "code": true,
+    "ready": [
+     "v1"
+    ],
+    "main": "v1",
+    "handoff": null,
+    "work": {
+     "task": "T1",
+     "ver": "v1",
+     "key": "KEY-7"
+    },
+    "firstAt": "2026-01-02T00:00:00Z",
+    "at": "2026-02-01T00:00:00Z",
+    "mark": null,
+    "body": "## Коротко\nРедизайн элемента «Card» (Home) — в студии: версии делает Claude, человек сравнивает их и выбирает основную.\n\n## Что за задача\n**Где:** Home › Card — снимок `f.png`\n**Сейчас в студии:** в code-works: v1 · KEY-7\n\nЗадачу завела и ведёт по статусам студия: Design → Design Review → Design Approved → To Do → … Полное описание по шаблону jira-task появится, когда дизайн согласуют: его составит постановка в «Задачах проекта».",
+    "noteList": [
+     {
+      "id": "ready:v1",
+      "text": "Готова версия v1 — всего версий 1. Сравнить и выбрать основную — в студии."
+     },
+     {
+      "id": "main:v1",
+      "text": "Выбрана основная версия **v1** — дизайн согласован."
+     },
+     {
+      "id": "work:T1",
+      "text": "«Перенести в код»: версия v1 ушла задачей в code-works (KEY-7) — первый шаг работы, карта архитектуры."
+     }
+    ]
+   }
+  },
+  {
+   "facts": {
+    "file": "g.png",
+    "section": "Home",
+    "name": "Card 2",
+    "versions": [
+     {
+      "id": "v1",
+      "status": "ready",
+      "createdAt": "2026-01-02T00:00:00Z",
+      "fixing": false,
+      "notes": 0
+     }
+    ],
+    "main": "v1",
+    "handoff": null,
+    "work": {
+     "task": "T2",
+     "key": null,
+     "at": "2026-02-01T00:00:00Z"
+    }
+   },
+   "want": {
+    "file": "g.png",
+    "section": "Home",
+    "name": "Card 2",
+    "studio": "в code-works: v1",
+    "to": "To Do (Approved)",
+    "next": "code-works берёт задачу в работу → In Progress",
+    "type": "Task",
+    "summary": "Home · Редизайн «Card 2»",
+    "versions": 1,
+    "notes": 0,
+    "code": true,
+    "ready": [
+     "v1"
+    ],
+    "main": "v1",
+    "handoff": null,
+    "work": {
+     "task": "T2",
+     "ver": "v1",
+     "key": null
+    },
+    "firstAt": "2026-01-02T00:00:00Z",
+    "at": "2026-02-01T00:00:00Z",
+    "mark": null,
+    "body": "## Коротко\nРедизайн элемента «Card 2» (Home) — в студии: версии делает Claude, человек сравнивает их и выбирает основную.\n\n## Что за задача\n**Где:** Home › Card 2 — снимок `g.png`\n**Сейчас в студии:** в code-works: v1\n\nЗадачу завела и ведёт по статусам студия: Design → Design Review → Design Approved → To Do → … Полное описание по шаблону jira-task появится, когда дизайн согласуют: его составит постановка в «Задачах проекта».",
+    "noteList": [
+     {
+      "id": "ready:v1",
+      "text": "Готова версия v1 — всего версий 1. Сравнить и выбрать основную — в студии."
+     },
+     {
+      "id": "main:v1",
+      "text": "Выбрана основная версия **v1** — дизайн согласован."
+     },
+     {
+      "id": "work:T2",
+      "text": "«Перенести в код»: версия v1 ушла задачей в code-works — первый шаг работы, карта архитектуры."
+     }
+    ]
+   }
+  },
+  {
+   "facts": {
+    "file": "h.png",
+    "section": "Home",
+    "name": "Card 3",
+    "versions": [
+     {
+      "id": "v1",
+      "status": "ready",
+      "createdAt": "2026-01-02T00:00:00Z",
+      "fixing": false,
+      "notes": 0
+     }
+    ],
+    "main": "v1",
+    "handoff": null,
+    "work": {
+     "task": null,
+     "key": null,
+     "at": "2026-03-01T00:00:00Z"
+    }
+   },
+   "want": {
+    "file": "h.png",
+    "section": "Home",
+    "name": "Card 3",
+    "studio": "основная: v1 — дизайн согласован",
+    "to": "To Do",
+    "next": "«Перенести в код» → To Do (Approved)",
+    "type": "Task",
+    "summary": "Home · Редизайн «Card 3»",
+    "versions": 1,
+    "notes": 0,
+    "code": false,
+    "ready": [
+     "v1"
+    ],
+    "main": "v1",
+    "handoff": null,
+    "work": null,
+    "firstAt": "2026-01-02T00:00:00Z",
+    "at": "2026-01-02T00:00:00Z",
+    "mark": null,
+    "body": "## Коротко\nРедизайн элемента «Card 3» (Home) — в студии: версии делает Claude, человек сравнивает их и выбирает основную.\n\n## Что за задача\n**Где:** Home › Card 3 — снимок `h.png`\n**Сейчас в студии:** основная: v1 — дизайн согласован\n\nЗадачу завела и ведёт по статусам студия: Design → Design Review → Design Approved → To Do → … Полное описание по шаблону jira-task появится, когда дизайн согласуют: его составит постановка в «Задачах проекта».",
+    "noteList": [
+     {
+      "id": "ready:v1",
+      "text": "Готова версия v1 — всего версий 1. Сравнить и выбрать основную — в студии."
+     },
+     {
+      "id": "main:v1",
+      "text": "Выбрана основная версия **v1** — дизайн согласован."
+     }
+    ]
+   }
+  },
+  {
+   "facts": {
+    "file": "i.png",
+    "section": "Home",
+    "name": "Card 4",
+    "versions": [
+     {
+      "id": "v1",
+      "status": "ready",
+      "createdAt": "2026-01-02T00:00:00Z",
+      "fixing": false,
+      "notes": 0
+     }
+    ],
+    "main": "v1",
+    "handoff": {
+     "id": "H1",
+     "status": "open",
+     "ver": "v1",
+     "ref": null,
+     "marked": null,
+     "createdAt": "2026-02-02T00:00:00Z"
+    },
+    "work": null
+   },
+   "want": {
+    "file": "i.png",
+    "section": "Home",
+    "name": "Card 4",
+    "studio": "пакет «Перенести в код»: v1",
+    "to": "To Do (Approved)",
+    "next": "сессия Claude Code берёт пакет → In Progress",
+    "type": "Task",
+    "summary": "Home · Редизайн «Card 4»",
+    "versions": 1,
+    "notes": 0,
+    "code": true,
+    "ready": [
+     "v1"
+    ],
+    "main": "v1",
+    "handoff": {
+     "id": "H1",
+     "status": "open",
+     "ver": "v1",
+     "ref": null,
+     "marked": null
+    },
+    "work": null,
+    "firstAt": "2026-01-02T00:00:00Z",
+    "at": "2026-02-02T00:00:00Z",
+    "mark": null,
+    "body": "## Коротко\nРедизайн элемента «Card 4» (Home) — в студии: версии делает Claude, человек сравнивает их и выбирает основную.\n\n## Что за задача\n**Где:** Home › Card 4 — снимок `i.png`\n**Сейчас в студии:** пакет «Перенести в код»: v1\n\nЗадачу завела и ведёт по статусам студия: Design → Design Review → Design Approved → To Do → … Полное описание по шаблону jira-task появится, когда дизайн согласуют: его составит постановка в «Задачах проекта».",
+    "noteList": [
+     {
+      "id": "ready:v1",
+      "text": "Готова версия v1 — всего версий 1. Сравнить и выбрать основную — в студии."
+     },
+     {
+      "id": "main:v1",
+      "text": "Выбрана основная версия **v1** — дизайн согласован."
+     },
+     {
+      "id": "handoff:H1",
+      "text": "«Перенести в код»: пакет H1 (версия v1)."
+     }
+    ]
+   }
+  },
+  {
+   "facts": {
+    "file": "j.png",
+    "section": "Home",
+    "name": "Card 5",
+    "versions": [
+     {
+      "id": "v1",
+      "status": "ready",
+      "createdAt": "2026-01-02T00:00:00Z",
+      "fixing": false,
+      "notes": 0
+     }
+    ],
+    "main": "v1",
+    "handoff": {
+     "id": "H2",
+     "status": "done",
+     "ver": "v1",
+     "ref": "abc1234",
+     "marked": "2026-02-03T00:00:00Z",
+     "createdAt": "2026-02-02T00:00:00Z"
+    },
+    "work": {
+     "task": "T3",
+     "key": "KEY-8",
+     "at": "2026-02-04T00:00:00Z"
+    }
+   },
+   "want": {
+    "file": "j.png",
+    "section": "Home",
+    "name": "Card 5",
+    "studio": "в коде: v1",
+    "to": "Human Testing",
+    "next": "человек проверяет в коде → Done",
+    "type": "Task",
+    "summary": "Home · Редизайн «Card 5»",
+    "versions": 1,
+    "notes": 0,
+    "code": true,
+    "ready": [
+     "v1"
+    ],
+    "main": "v1",
+    "handoff": {
+     "id": "H2",
+     "status": "done",
+     "ver": "v1",
+     "ref": "abc1234",
+     "marked": "2026-02-03T00:00:00Z"
+    },
+    "work": {
+     "task": "T3",
+     "ver": "v1",
+     "key": "KEY-8"
+    },
+    "firstAt": "2026-01-02T00:00:00Z",
+    "at": "2026-02-04T00:00:00Z",
+    "mark": "H2@2026-02-03T00:00:00Z",
+    "body": "## Коротко\nРедизайн элемента «Card 5» (Home) — в студии: версии делает Claude, человек сравнивает их и выбирает основную.\n\n## Что за задача\n**Где:** Home › Card 5 — снимок `j.png`\n**Сейчас в студии:** в коде: v1\n\nЗадачу завела и ведёт по статусам студия: Design → Design Review → Design Approved → To Do → … Полное описание по шаблону jira-task появится, когда дизайн согласуют: его составит постановка в «Задачах проекта».",
+    "noteList": [
+     {
+      "id": "ready:v1",
+      "text": "Готова версия v1 — всего версий 1. Сравнить и выбрать основную — в студии."
+     },
+     {
+      "id": "main:v1",
+      "text": "Выбрана основная версия **v1** — дизайн согласован."
+     },
+     {
+      "id": "work:T3",
+      "text": "«Перенести в код»: версия v1 ушла задачей в code-works (KEY-8) — первый шаг работы, карта архитектуры."
+     },
+     {
+      "id": "handoff:H2",
+      "text": "«Перенести в код»: пакет H2 (версия v1)."
+     },
+     {
+      "id": "done:H2",
+      "text": "Изменения в коде отмечены: abc1234 — проверить человеку."
+     }
+    ]
+   }
+  },
+  {
+   "facts": {
+    "file": "k.png",
+    "section": "Home",
+    "name": "Card 6",
+    "versions": [
+     {
+      "id": "v1",
+      "status": "ready",
+      "createdAt": "",
+      "fixing": false,
+      "notes": 0
+     }
+    ],
+    "main": null,
+    "handoff": {
+     "id": "H3",
+     "status": "done",
+     "ver": null,
+     "ref": null,
+     "marked": null,
+     "createdAt": ""
+    },
+    "work": null
+   },
+   "want": {
+    "file": "k.png",
+    "section": "Home",
+    "name": "Card 6",
+    "studio": "в коде: ",
+    "to": "Human Testing",
+    "next": "человек проверяет в коде → Done",
+    "type": "Task",
+    "summary": "Home · Редизайн «Card 6»",
+    "versions": 1,
+    "notes": 0,
+    "code": true,
+    "ready": [
+     "v1"
+    ],
+    "main": null,
+    "handoff": {
+     "id": "H3",
+     "status": "done",
+     "ver": null,
+     "ref": null,
+     "marked": null
+    },
+    "work": null,
+    "firstAt": null,
+    "at": null,
+    "mark": "H3@",
+    "body": "## Коротко\nРедизайн элемента «Card 6» (Home) — в студии: версии делает Claude, человек сравнивает их и выбирает основную.\n\n## Что за задача\n**Где:** Home › Card 6 — снимок `k.png`\n**Сейчас в студии:** в коде: \n\nЗадачу завела и ведёт по статусам студия: Design → Design Review → Design Approved → To Do → … Полное описание по шаблону jira-task появится, когда дизайн согласуют: его составит постановка в «Задачах проекта».",
+    "noteList": [
+     {
+      "id": "ready:v1",
+      "text": "Готова версия v1 — всего версий 1. Сравнить и выбрать основную — в студии."
+     },
+     {
+      "id": "handoff:H3",
+      "text": "«Перенести в код»: пакет H3."
+     },
+     {
+      "id": "done:H3",
+      "text": "Изменения в коде отмечены — проверить человеку."
+     }
+    ]
+   }
+  }
+ ],
+ "tests": [
+  {
+   "args": {
+    "report": {
+     "id": "R1",
+     "result": {
+      "recommendation": "conditional_pass",
+      "facts": {
+       "runs": 2,
+       "passed": 10,
+       "failed": 1
+      },
+      "summary": "Mostly fine.",
+      "conditions": [
+       {
+        "what": "Fix the date",
+        "gate": "G1"
+       }
+      ],
+      "blockers": [
+       "Crash on save"
+      ],
+      "manual": [
+       {
+        "step": "Open cart",
+        "expect": "Total shows"
+       }
+      ],
+      "gates": [
+       {
+        "gate": "G1",
+        "status": "aligned"
+       },
+       {
+        "gate": "G2",
+        "status": "odd"
+       }
+      ]
+     },
+     "input": {
+      "runs": [
+       {
+        "id": "r1",
+        "status": "done",
+        "summary": {
+         "passed": 5,
+         "total": 6,
+         "failed": 1
+        },
+        "commit": "0123456789abcdef"
+       },
+       {
+        "id": "r2",
+        "status": "failed",
+        "summary": null,
+        "commit": null
+       },
+       {
+        "id": "r3",
+        "status": "done",
+        "summary": {
+         "passed": 5,
+         "total": 5,
+         "failed": 0
+        }
+       }
+      ]
+     },
+     "decision": {
+      "remarks": [
+       "Redo the header"
+      ]
+     }
+    },
+    "decision": "accept",
+    "mode": "auto",
+    "by": null
+   },
+   "want": "## Отчёт тестов принят\n**Кто решил:** Studio сама — режим «Авто», вердикт по правилу «принять»\n**Вердикт по правилу:** принять с условиями · прогонов 2, тестов прошло 10, упало 1\n\nMostly fine.\n\n**Прогоны**\n- прогон r1: 5 из 6 прошли, упало 1 · коммит 0123456\n- прогон r2: failed\n- прогон r3: 5 из 5 прошли\n\n**Условия**\n- Fix the date — закрытие: G1\n\n**Блокеры**\n- Crash on save\n\n**Что переделать**\n- Redo the header\n\n**Проверить руками**\n- Open cart — Total shows\n\nГейты: G1 — сходится; G2 — odd.\nПрогоны и отчёт — в qa-works (студия, «Тесты › Отчёты»), отчёт R1."
+  },
+  {
+   "args": {
+    "report": {
+     "id": "R1",
+     "result": {
+      "recommendation": "odd",
+      "facts": {
+       "runs": 2,
+       "passed": 10,
+       "failed": 1
+      },
+      "summary": "Mostly fine.",
+      "conditions": [],
+      "blockers": [],
+      "manual": [],
+      "gates": [
+       {
+        "gate": "G1",
+        "status": "aligned"
+       },
+       {
+        "gate": "G2",
+        "status": "odd"
+       }
+      ]
+     },
+     "input": {},
+     "decision": null
+    },
+    "decision": "rework",
+    "mode": "manual",
+    "by": "Ann"
+   },
+   "want": "## Отчёт тестов — переделать\n**Кто решил:** Ann\n**Вердикт по правилу:** odd · прогонов 2, тестов прошло 10, упало 1\n\nMostly fine.\n\n**Проверить руками**\n- план проверки руками — в описании задачи (кейсы задачи появятся с модулем test-cases)\n\nГейты: G1 — сходится; G2 — odd.\nПрогоны и отчёт — в qa-works (студия, «Тесты › Отчёты»), отчёт R1."
+  },
+  {
+   "args": {
+    "report": {
+     "id": "R1",
+     "result": {
+      "recommendation": "conditional_pass",
+      "facts": {
+       "runs": 2,
+       "passed": 10,
+       "failed": 1
+      },
+      "summary": "Mostly fine.",
+      "conditions": [
+       {
+        "what": "Fix the date",
+        "gate": "G1"
+       }
+      ],
+      "blockers": [
+       "Crash on save"
+      ],
+      "manual": [
+       {
+        "step": "Open cart",
+        "expect": "Total shows"
+       }
+      ],
+      "gates": [
+       {
+        "gate": "G1",
+        "status": "aligned"
+       },
+       {
+        "gate": "G2",
+        "status": "odd"
+       }
+      ]
+     },
+     "input": {
+      "runs": []
+     },
+     "decision": {
+      "remarks": [
+       "Redo the header"
+      ]
+     }
+    },
+    "decision": "rework",
+    "mode": "manual",
+    "by": ""
+   },
+   "want": "## Отчёт тестов — переделать\n**Кто решил:** человек\n**Вердикт по правилу:** принять с условиями · прогонов 2, тестов прошло 10, упало 1\n\nMostly fine.\n\n**Условия**\n- Fix the date — закрытие: G1\n\n**Блокеры**\n- Crash on save\n\n**Что переделать**\n- Redo the header\n\n**Проверить руками**\n- Open cart — Total shows\n\nГейты: G1 — сходится; G2 — odd.\nПрогоны и отчёт — в qa-works (студия, «Тесты › Отчёты»), отчёт R1."
+  }
+ ],
+ "flow": {
+  "events": [
+   {
+    "event": "Запрос редизайна",
+    "studio": "первая версия в очереди",
+    "to": "Design",
+    "act": "завести задачу, сразу To Do → Design"
+   },
+   {
+    "event": "Ещё версия или правка по замечаниям",
+    "studio": "в очереди, идёт",
+    "to": "Design",
+    "act": "вернуть из Design Review"
+   },
+   {
+    "event": "Версия готова, проверки студии прошли",
+    "studio": "готова",
+    "to": "Design Review",
+    "act": "перевести, о версии — комментарием"
+   },
+   {
+    "event": "Версия упала",
+    "studio": "ошибка",
+    "to": "Design",
+    "act": "оставить"
+   },
+   {
+    "event": "Выбрана основная версия",
+    "studio": "основная",
+    "to": "Design Approved",
+    "act": "перевести, какая версия — комментарием"
+   },
+   {
+    "event": "Дизайн согласован",
+    "studio": "основная",
+    "to": "To Do",
+    "act": "перевести сразу за Design Approved; постановка пишет полное описание"
+   },
+   {
+    "event": "«Перенести в код»",
+    "studio": "в code-works",
+    "to": "To Do (Approved)",
+    "act": "перевести, задача code-works — комментарием"
+   },
+   {
+    "event": "Работа над переносом взята",
+    "studio": "в code-works",
+    "to": "In Progress",
+    "act": "перевести",
+    "from": "code"
+   },
+   {
+    "event": "Сессия отметила, где изменения",
+    "studio": "в коде",
+    "to": "Human Testing",
+    "act": "перевести, коммит или PR — комментарием (пакеты, собранные до code-works)"
+   },
+   {
+    "event": "Отчёт тестов принят",
+    "studio": "отчёт принят",
+    "to": "Human Testing",
+    "act": "In Progress → AI Testing → Human Testing, затем комментарий: прогоны числом, вердикт, условия, план проверки руками",
+    "from": "tests"
+   },
+   {
+    "event": "Отчёт тестов — переделать",
+    "studio": "отчёт вернули",
+    "to": "In Progress",
+    "act": "назад в In Progress, затем комментарий с причиной",
+    "from": "tests"
+   },
+   {
+    "event": "Человек принял",
+    "studio": "в коде",
+    "to": "Done",
+    "act": "в Jira",
+    "from": "human"
+   },
+   {
+    "event": "Работу отменили",
+    "studio": "отменена",
+    "to": "Backlog",
+    "act": "перевести"
+   }
+  ],
+  "rules": [
+   [
+    "Задача",
+    "одна на элемент: все версии редизайна — в ней, о новом — комментариями"
+   ],
+   [
+    "Название",
+    "«Раздел · Редизайн «снимок»», после согласования — по постановке"
+   ],
+   [
+    "Описание",
+    "сначала короткое от студии; когда выбрана основная версия — по шаблону jira-task (постановка в «Задачах проекта»)"
+   ],
+   [
+    "Done",
+    "Done — только после Human Testing: из AI Testing задачу не закрыть."
+   ]
+  ],
+  "phases": {
+   "design": "Дизайн — в студии",
+   "dev": "Разработка"
+  }
+ }
+}

@@ -14,7 +14,9 @@ import { fileURLToPath } from 'node:url'
 import { createFlow } from './engine.mjs'
 import { enums } from './enums.mjs'
 import { FlowError, retryable } from './errors.mjs'
+import { flowOf, itemOf, testsComment } from './flow.mjs'
 import { checkLang, labels } from './lang.mjs'
+import { validate } from './schema.mjs'
 import { describeTemplate, loadTemplate, TEMPLATE_IDS } from './template.mjs'
 
 const read = (f) => JSON.parse(fs.readFileSync(fileURLToPath(new URL(`../contract/${f}`, import.meta.url)), 'utf8'))
@@ -59,7 +61,12 @@ const SPACE = {
   rewrite: (f, a) => f.rewrite(a.id, { summary: a.summary, body: a.body }),
   moveIssue: (f, a) => f.moveIssue({ key: a.key, from: a.from || [], steps: a.steps || [], comment: a.comment || '' }),
 }
-export const OPS = [...Object.keys(MACHINE), ...Object.keys(SPACE), 'template']
+// The host's flow rules over raw facts (src/flow.mjs) — no Jira, no login, no space; args checked by the input schema.
+const RULES = {
+  items: (a, lang) => a.items.map((r) => itemOf(r, lang)),
+  testsComment: (a, lang) => testsComment(a.report, { decision: a.decision, mode: a.mode, by: a.by }, lang),
+}
+export const OPS = [...Object.keys(MACHINE), ...Object.keys(SPACE), 'template', ...Object.keys(RULES)]
 
 const bad = (message) => new FlowError(enums.code.INPUT, message, { reason: 'INPUT_ERROR' })
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v)
@@ -74,6 +81,10 @@ export async function prepare(input) {
   if (l != null && (!isObj(l) || typeof l.site !== 'string' || typeof l.email !== 'string' || typeof l.token !== 'string')) throw bad('input.login: { site, email, token } as strings, or null')
   if (SPACE[input.op] && !isObj(input.space)) throw bad(`input.space: op ${input.op} needs the space`)
   if (input.lang !== undefined) checkLang(input.lang)
+  if (RULES[input.op]) {
+    const p = validate(input.args ?? {}, schemas.input.$defs[input.op], schemas.input, '/args')
+    if (p.length) throw bad(`input.args: ${p.slice(0, 5).join('; ')}`)
+  }
   return { op: input.op, space: Boolean(input.space), login: Boolean(l) }
 }
 
@@ -138,11 +149,12 @@ function hostOf(input, writes) {
   return { host, links }
 }
 
-// The template and the words a host shows — no Jira, no login.
+// The template and the words a host shows — no Jira, no login; flow — the host's flow over design-dev (src/flow.mjs).
 function template(name, lang) {
   const tpl = loadTemplate(name)
   const l = labels(lang)
-  return { template: tpl, meta: { ...describeTemplate(tpl, lang), categories: l.enum.category, columns: tpl.columns }, labels: l, enums: Object.fromEntries(Object.entries(enums).map(([k, v]) => [k, v.values])), templates: TEMPLATE_IDS }
+  const meta = describeTemplate(tpl, lang)
+  return { template: tpl, meta: { ...meta, categories: l.enum.category, columns: tpl.columns }, flow: name === 'design-dev' ? flowOf(meta, lang) : null, labels: l, enums: Object.fromEntries(Object.entries(enums).map(([k, v]) => [k, v.values])), templates: TEMPLATE_IDS }
 }
 
 // One call: { value, writes, events, error }. ctl.cancel — the engine closes, the call ends with the Jira request that
@@ -153,6 +165,7 @@ export async function run(input, { ctl, timeoutMs, client = null, fetch = null }
   await prepare(input)
   const a = input.args || {}
   const lang = checkLang(input.lang || 'en')
+  if (RULES[input.op]) return { result: { value: RULES[input.op](a, lang), writes: [], events: [], error: null }, stats: {} }
   if (input.op === 'template') return { result: { value: template(a.template || 'design-dev', lang), writes: [], events: [], error: null }, stats: {} }
   const writes = []
   const events = []
