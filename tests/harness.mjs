@@ -32,7 +32,7 @@ export function done(suite) {
   // a check of the part the suite never reached (a check under a condition) is a failure, not 0 of 0
   for (const t of gate?.missing() || []) results.push(false), console.log(`✗ ${t}`)
   const ok = results.filter(Boolean).length
-  console.log(`${suite}: ${ok} of ${results.length} passed`)
+  console.log(`${suite}: ${ok} of ${results.length} checks passed`)
   if (ok !== results.length) process.exitCode = 1
 }
 export { assert }

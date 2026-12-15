@@ -31,6 +31,6 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "claude-module": "github:MisaGu/claude-module#v3.13.0"
+    "claude-module": "github:MisaGu/claude-module#v3.16.0"
   }
 }
